@@ -1,113 +1,47 @@
-padding: 50px;
-            background: var(--primary);
-            color: white;
-            margin-top: 50px;
-        }
-
-        @keyframes fadeInDown {
-            from { opacity: 0; transform: translateY(-30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        max-width: 600px {
-            h1 { font-size: 2.5rem; }
-            .subtitle { font-size: 1.1rem; }
-        }
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днем Рождения, Папа!</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background: #f0f2f5; color: #333; text-align: center; }
+        header { background: #2c3e50; color: white; padding: 60px 20px; }
+        h1 { font-size: 3rem; margin: 0; }
+        .btn { background: #e74c3c; color: white; border: none; padding: 15px 30px; font-size: 1.2rem; border-radius: 25px; cursor: pointer; margin-top: 20px; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 40px; max-width: 1200px; margin: 0 auto; }
+        .card { background: white; padding: 10px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .card img { width: 100%; border-radius: 5px; aspect-ratio: 1; object-fit: cover; }
+        p { padding: 10px; font-style: italic; }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
     <header>
         <h1>С Днем Рождения, Папа!</h1>
-        <p class="subtitle">Твой путь — наш пример</p>
-        <button class="confetti-button" onclick="fireMultipleConfetti()">Жми сюда! 🎉</button>
+        <p style="color: #bdc3c7;">Лучшие моменты в одном месте</p>
+        <button class="btn" onclick="confetti({particleCount: 150, spread: 70, origin: {y: 0.6}})">Нажми для праздника! 🎉</button>
     </header>
 
-    <div class="container">
-        <div class="congrats-text">
-            <p>Дорогой папа! Ты — наша опора, мудрость и вдохновение. 
- 
-            В этот особенный день мы собрали лучшие моменты, чтобы напомнить, как сильно мы тебя любим.</p>
+    <div class="gallery">
+        <div class="card">
+            <img src="https://via.placeholder.com/300" alt="Фото 1">
+            <p>Твое лучшее фото тут!</p>
         </div>
-
-        <div class="gallery">
-            <div class="photo-card">
-                <img src="https://via.placeholder.com/400x400?text=Photo+1" alt="Момент 1">
-                <div class="caption">Твоя улыбка — лучшее лекарство!</div>
-            </div>
-            <div class="photo-card">
-                <img src="https://via.placeholder.com/400x400?text=Photo+2" alt="Момент 2">
-                <div class="caption">Самые крутые приключения всегда с тобой.</div>
-            </div>
-            <div class="photo-card">
-                <img src="https://via.placeholder.com/400x400?text=Photo+3" alt="Момент 3">
-                <div class="caption">Мастер на все руки!</div>
-            </div>
-            <div class="photo-card">
-                <img src="https://via.placeholder.com/400x400?text=Photo+4" alt="Момент 4">
-                <div class="caption">Семья — это главное.</div>
-            </div>
-            <div class="photo-card">
-                <img src="https://via.placeholder.com/400x400?text=Photo+5" alt="Момент 5">
-                <div class="caption">Твои советы бесценны.</div>
-            </div>
-            <div class="photo-card">
-                <img src="https://via.placeholder.com/400x400?text=Photo+6" alt="Момент 6">
-                <div class="caption">Будь счастлив всегда!</div>
-            </div>
+        <div class="card">
+            <img src="https://via.placeholder.com/300" alt="Фото 2">
+            <p>И здесь еще одно!</p>
+        </div>
+        <div class="card">
+            <img src="https://via.placeholder.com/300" alt="Фото 3">
+            <p>Папа — лучший!</p>
         </div>
     </div>
 
-    <footer>
-        <p>С любовью❤️</p>
-        <p>2024</p>
+    <footer style="padding: 40px; color: #7f8c8d;">
+        <p>С любовью, твой сын ❤️</p>
     </footer>
-
-    <script>
-        // Функция для одиночного залпа (из центра экрана вверх)
-        function fireConfetti() {
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                origin: { y: 0.6 },
-                colors: ['#e74c3c', '#3498db', '#f1c40f', '#2ecc71', '#ffffff']
-            });
-        }
-
-        // Функция для мощного "салюта" (три залпа с разных сторон)
-        function fireMultipleConfetti() {
-            const count = 200;
-            const defaults = {
-                origin: { y: 0.7 },
-                colors: ['#e74c3c', '#3498db', '#f1c40f', '#2ecc71', '#ffffff']
-            };
-
-            function fire(particleRatio, opts) {
-                confetti(Object.assign({}, defaults, opts, {
-                    particleCount: Math.floor(count * particleRatio)
-                }));
-            }
-
-            // Залп по центру
-            fire(0.25, { spread: 26, startVelocity: 55 });
-            fire(0.2, { spread: 60 });
-            
-            // Залп слева
-            setTimeout(() => {
-                fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8, origin: { x: 0, y: 0.6 } });
-            }, 200);
-
-            // Залп справа
-            setTimeout(() => {
-                fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8, origin: { x: 1, y: 0.6 } });
-            }, 400);
-        }
-
-        // Автоматический запуск при загрузке страницы (через 1 секунду)
-        window.onload = function() {
-            setTimeout(fireConfetti, 1000);
-        };
-    </script>
 
 </body>
 </html>
