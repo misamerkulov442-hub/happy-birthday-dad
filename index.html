@@ -2,46 +2,43 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>С Днем Рождения, Папа!</title>
+    <title>С Днем Рождения!</title>
     <style>
-        body { font-family: sans-serif; margin: 0; background: #f0f2f5; color: #333; text-align: center; }
-        header { background: #2c3e50; color: white; padding: 60px 20px; }
-        h1 { font-size: 3rem; margin: 0; }
-        .btn { background: #e74c3c; color: white; border: none; padding: 15px 30px; font-size: 1.2rem; border-radius: 25px; cursor: pointer; margin-top: 20px; }
-        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 40px; max-width: 1200px; margin: 0 auto; }
-        .card { background: white; padding: 10px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        .card img { width: 100%; border-radius: 5px; aspect-ratio: 1; object-fit: cover; }
-        p { padding: 10px; font-style: italic; }
+        body { margin: 0; font-family: sans-serif; background: #1a1a1a; color: white; text-align: center; display: flex; flex-direction: column; justify-content: center; height: 100vh; }
+        h1 { font-size: 3.5rem; color: #ff4757; text-shadow: 0 0 20px rgba(255, 71, 87, 0.5); }
+        .btn { padding: 20px 40px; font-size: 1.5rem; cursor: pointer; background: #ff4757; color: white; border: none; border-radius: 50px; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .btn:hover { transform: scale(1.1); background: #ff6b81; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
-    <header>
-        <h1>С Днем Рождения, Папа!</h1>
-        <p style="color: #bdc3c7;">Лучшие моменты в одном месте</p>
-        <button class="btn" onclick="confetti({particleCount: 150, spread: 70, origin: {y: 0.6}})">Нажми для праздника! 🎉</button>
-    </header>
-
-    <div class="gallery">
-        <div class="card">
-            <img src="https://via.placeholder.com/300" alt="Фото 1">
-            <p>Твое лучшее фото тут!</p>
-        </div>
-        <div class="card">
-            <img src="https://via.placeholder.com/300" alt="Фото 2">
-            <p>И здесь еще одно!</p>
-        </div>
-        <div class="card">
-            <img src="https://via.placeholder.com/300" alt="Фото 3">
-            <p>Папа — лучший!</p>
-        </div>
+    <h1>С Днем Рождения, Папа! 🎉</h1>
+    <p>Нажми на кнопку ниже, чтобы запустить праздник</p>
+    
+    <div>
+        <button class="btn" onclick="launch()">ЗАПУСТИТЬ САЛЮТ 🚀</button>
     </div>
 
-    <footer style="padding: 40px; color: #7f8c8d;">
-        <p>С любовью, твой сын ❤️</p>
-    </footer>
-
+    <script>
+        function launch() {
+            // Обычный салют
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+            // Дополнительные залпы по бокам
+            setTimeout(() => {
+                confetti({ particleCount: 100, angle: 60, spread: 55, origin: { x: 0 } });
+                confetti({ particleCount: 100, angle: 120, spread: 55, origin: { x: 1 } });
+            }, 300);
+        }
+        
+        // Автозапуск при входе
+        window.onload = () => {
+            setTimeout(launch, 500);
+        };
+    </script>
 </body>
 </html>
