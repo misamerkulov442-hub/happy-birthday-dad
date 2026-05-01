@@ -2,43 +2,61 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>С Днем Рождения!</title>
+    <title>С Днем Рождения, Папа!</title>
     <style>
-        body { margin: 0; font-family: sans-serif; background: #1a1a1a; color: white; text-align: center; display: flex; flex-direction: column; justify-content: center; height: 100vh; }
-        h1 { font-size: 3.5rem; color: #ff4757; text-shadow: 0 0 20px rgba(255, 71, 87, 0.5); }
-        .btn { padding: 20px 40px; font-size: 1.5rem; cursor: pointer; background: #ff4757; color: white; border: none; border-radius: 50px; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        /* Общие настройки фона и текста */
+        body { margin: 0; font-family: sans-serif; background: #1a1a1a; color: white; text-align: center; padding-bottom: 50px; }
+        
+        /* Заголовок и кнопка */
+        header { height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        h1 { font-size: 3.5rem; color: #ff4757; text-shadow: 0 0 20px rgba(255, 71, 87, 0.5); margin: 0; }
+        .btn { padding: 20px 40px; font-size: 1.5rem; cursor: pointer; background: #ff4757; color: white; border: none; border-radius: 50px; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.3); margin-top: 20px; }
         .btn:hover { transform: scale(1.1); background: #ff6b81; }
+
+        /* ГАЛЕРЕЯ — сюда встанут твои фото */
+        .gallery { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 20px; 
+            padding: 20px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        .card { background: #262626; padding: 15px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .card img { width: 100%; border-radius: 10px; display: block; margin-bottom: 15px; }
+        .card p { font-size: 1.1rem; line-height: 1.4; color: #ccc; }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
 <body>
 
-    <h1>С Днем Рождения, Папа! 🎉</h1>
-    <p>Нажми на кнопку ниже, чтобы запустить праздник</p>
-    
-    <div>
+    <header>
+        <h1>С Днем Рождения, Папа! 🎉</h1>
+        <p>Самый лучший человек на свете</p>
         <button class="btn" onclick="launch()">ЗАПУСТИТЬ САЛЮТ 🚀</button>
+    </header>
+
+    <div class="gallery">
+        <div class="card">
+            <img src="firstfoto.jpg" alt="Папа 1"> <p>Папа, ты наш пример во всем!</p>
+        </div>
+        <div class="card">
+            <img src="secondfoto.jpg" alt="Папа 2"> <p>Пусть каждый день будет праздником.</p>
+        </div>
+        <div class="card">
+            <img src="treedfoto.jpg" alt="Папа 3"> <p>Любим, гордимся и всегда рядом.</p>
+        </div>
     </div>
 
     <script>
         function launch() {
-            // Обычный салют
-            confetti({
-                particleCount: 150,
-                spread: 70,
-                origin: { y: 0.6 }
-            });
-            // Дополнительные залпы по бокам
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
             setTimeout(() => {
                 confetti({ particleCount: 100, angle: 60, spread: 55, origin: { x: 0 } });
                 confetti({ particleCount: 100, angle: 120, spread: 55, origin: { x: 1 } });
             }, 300);
         }
-        
-        // Автозапуск при входе
-        window.onload = () => {
-            setTimeout(launch, 500);
-        };
+        window.onload = () => { setTimeout(launch, 500); };
     </script>
 </body>
 </html>
