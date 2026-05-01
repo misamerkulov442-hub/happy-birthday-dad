@@ -126,25 +126,23 @@
     </div>
 
     <script>
-        function launch() {
-            const duration = 3 * 1000;
+     function launch() {
+            const duration = 4 * 1000; 
             const end = Date.now() + duration;
 
             (function frame() {
                 confetti({
-                    particleCount: 3,
+                    particleCount: 5,
                     angle: 60,
-                    spread: 55,
-
-origin: { x: 0 },
-                    colors: ['#ff4757', '#ffffff', '#ff6b81']
+                    spread: 65,
+                    origin: { x: 0, y: 0.7 }
+                    // Цвета удалены, теперь будет радуга!
                 });
                 confetti({
-                    particleCount: 3,
+                    particleCount: 5,
                     angle: 120,
-                    spread: 55,
-                    origin: { x: 1 },
-                    colors: ['#ff4757', '#ffffff', '#ff6b81']
+                    spread: 65,
+                    origin: { x: 1, y: 0.7 }
                 });
 
                 if (Date.now() < end) {
@@ -152,7 +150,6 @@ origin: { x: 0 },
                 }
             }());
         }
-        
         // Автозапуск салюта при входе
         window.onload = () => { setTimeout(launch, 800); };
     </script>
